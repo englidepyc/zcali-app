@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import ListaItaliano from './components/ListaItaliano'
 import './App.css'
 

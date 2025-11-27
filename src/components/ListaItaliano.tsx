@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+
 function ListaItaliano() {
   const nomi_italiani = ["acqua", "cane", "verde", "luce"];
   const [selected_index, setSelected_index] = useState<number>(0);
