@@ -1,5 +1,11 @@
-function NomeGeorgiano(nome_georgiano: Text) {
-  return <>{nome_georgiano}</>;
+import type { ReactNode } from 'react'
+
+type NomeGeorgianoProps = {
+  children?: ReactNode
+}
+
+function NomeGeorgiano({ children }: NomeGeorgianoProps) {
+  return <>{children}</>;
 }
 
 export default NomeGeorgiano
