@@ -2,23 +2,29 @@ import { useState } from 'react'
 import ListaItaliano from './components/ListaItaliano'
 import NomeGeorgiano from './components/NomeGeorgiano'
 import './App.css'
+import CounterDisplay from './components/CounterDisplay'
 
 function App() {
-  const [rand, setRand] = useState<number | null>(null)
-  
-  function getRandom1to4(): number {
-    return Math.floor(Math.random() * 4) + 1
+  const nomi_georgiani = ["zcali","dzaghli","mstvane","sinatle"]
+  const [rand, setRand] = useState<number>(0)
+
+  function getRandom0to3(): number {
+    return Math.floor(Math.random() * 3)
   }
 
   return (
     <>
-        <h1>Lista Italiano</h1>
-        <ListaItaliano />
-        <NomeGeorgiano>Giorgi</NomeGeorgiano>
-        <div style={{marginTop: 16}}>
-          <button onClick={() => setRand(getRandom1to4())}>Genera numero</button>
-          <p>Numero generato: {rand ?? '-'}</p>
-        </div>
+      <h1>Benvenuto/a a ZCALI: The Game!</h1>
+      clicca sul corretto significato italiano della parola georgiana<br/>
+      <NomeGeorgiano input_string={nomi_georgiani[rand]}></NomeGeorgiano>
+      <ListaItaliano />
+      <div style={{ marginTop: 16 }}>
+        <button onClick={() => setRand(getRandom0to3())}>Nuova parola georgiana</button>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, marginTop: 16 }}>
+        <CounterDisplay counterName='RightCount' counterValue={rand}/>
+        <CounterDisplay counterName='RightCount' counterValue={rand}/>
+      </div>
     </>
   )
 }
