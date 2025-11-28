@@ -1,10 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
+import reducer from './scoreSlice';
 
   
 
 export const store = configureStore({
 
-reducer: {}
+reducer: {reducer}
 
 });
 
