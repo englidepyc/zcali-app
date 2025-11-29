@@ -22,8 +22,8 @@ function App() {
         <button onClick={() => setRand(getRandom0to3())}>Nuova parola georgiana</button>
       </div>
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, marginTop: 16 }}>
-        <CounterDisplay counterName='RightCount' counterValue={rand}/>
-        <CounterDisplay counterName='RightCount' counterValue={rand}/>
+        <CounterDisplay counterName='Right Count' counterValue={rand}/>
+        <CounterDisplay counterName='Wrong Count' counterValue={rand}/>
       </div>
     </>
   )
