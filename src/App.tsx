@@ -1,33 +1,44 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+
+import ListaItaliano from './components/ListaItaliano'
+import NomeGeorgiano from './components/NomeGeorgiano'
 import './App.css'
+import CounterDisplay from './components/CounterDisplay'
+
+import { useAppSelector, useAppDispatch } from './state/hooks' //devo solo outputtare, non cambiare il valore
+import { setCurrentWordIndex } from './state/scoreSlice'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const nomi_georgiani = ["zcali","dzaghli","mstvane","sinatle"]
+  const [rand, setRand] = useState<number>(0)
+  
+  const rightCount = useAppSelector((state) => state.scoreSliceReducer.rightCount);
+  const wrongCount = useAppSelector((state) => state.scoreSliceReducer.wrongCount);
+
+  const dispatch = useAppDispatch();
+  function getRandom0to3(): number {
+    return Math.floor(Math.random() * 4)
+  }
+
+  function handleNewWord() {
+    const newIndex = getRandom0to3();
+    setRand(newIndex);
+    dispatch(setCurrentWordIndex(newIndex));
+  }
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <h1>Benvenuto/a a ZCALI: The Game!</h1>
+      clicca sul corretto significato italiano della parola georgiana<br/>
+      <NomeGeorgiano input_string={nomi_georgiani[rand]}></NomeGeorgiano>
+      <ListaItaliano />
+      <div style={{ marginTop: 16 }}>
+        <button onClick={handleNewWord}>Nuova parola georgiana</button>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, marginTop: 16 }}>
+        <CounterDisplay counterName='Right Count' counterValue={rightCount}/>
+        <CounterDisplay counterName='Wrong Count' counterValue={wrongCount}/>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   )
 }
